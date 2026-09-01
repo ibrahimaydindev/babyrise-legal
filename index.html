@@ -3,33 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Babylio</title>
-<style>
-  :root { color-scheme: light dark; }
-  body {
-    margin: 0 auto; padding: 32px 20px 64px; max-width: 44rem;
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          system-ui, sans-serif;
-    color: #24211e; background: #faf8f5;
+
+<title>Babylio — Bebek Gelişim ve Bakım Takibi</title>
+<meta name="description" content="Uyku, beslenme, bez, büyüme ve aşı takibini tek uygulamada tutun. Kayıtlarınız cihazınızda kalır, reklam yok. Hamilelikten beş yaşa. iPhone için ücretsiz.">
+<link rel="canonical" href="https://ibrahimaydindev.github.io/babyrise-legal/">
+<link rel="alternate" hreflang="tr" href="https://ibrahimaydindev.github.io/babyrise-legal/">
+<link rel="alternate" hreflang="en" href="https://ibrahimaydindev.github.io/babyrise-legal/en.html">
+<link rel="alternate" hreflang="x-default" href="https://ibrahimaydindev.github.io/babyrise-legal/en.html">
+<link rel="icon" href="img/icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Babylio — Bebek Gelişim ve Bakım Takibi">
+<meta property="og:description" content="Uyku, beslenme, bez, büyüme ve aşı takibi tek uygulamada. Kayıtlarınız cihazınızda kalır.">
+<meta property="og:url" content="https://ibrahimaydindev.github.io/babyrise-legal/">
+<meta property="og:image" content="https://ibrahimaydindev.github.io/babyrise-legal/img/06-panel.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Babylio",
+  "alternateName": "Babylio: Baby Tracker",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS 15.0+",
+  "description": "Bebek uyku, beslenme, bez, büyüme ve aşı takibi. Hamilelikten beş yaşa kadar ebeveynler için kayıt ve içerik uygulaması.",
+  "url": "https://ibrahimaydindev.github.io/babyrise-legal/",
+  "installUrl": "https://apps.apple.com/app/id6805397202",
+  "screenshot": "https://ibrahimaydindev.github.io/babyrise-legal/img/06-panel.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<link rel="stylesheet" href="style.css">
+<script>
+// ZİYARETÇİNİN DİLİNE GÖRE TEK SEFERLİK YÖNLENDİRME.
+//
+// GitHub Pages statik sunuyor, sunucu tarafında dil pazarlığı yok; karar
+// tarayıcıda veriliyor. Sayfa çizilmeden çalışsın diye <head> içinde.
+//
+// ?m=1 İLE GELEN YÖNLENDİRİLMEZ: alt bilgideki dil bağlantıları bu
+// parametreyi taşıyor. Olmasaydı iki sayfa birbirini çağırıp dururdu —
+// Türkçe sayfaya geçen İngiliz ziyaretçi anında geri atılırdı.
+(function () {
+  try {
+    if (location.search.indexOf('m=1') > -1) { sessionStorage.setItem('dil', '1'); return; }
+    if (sessionStorage.getItem('dil')) return;
+    var tr = (navigator.language || '').toLowerCase().indexOf('tr') === 0;
+    if (!tr) { sessionStorage.setItem('dil', '1'); location.replace('en.html'); }
+  } catch (e) {
+    // sessionStorage kapalıysa (gizli sekme kısıtı) yönlendirme yapılmıyor:
+    // tekrar tekrar atmaktansa bulunduğu sayfada kalması iyi.
   }
-  h1 { font-size: 1.6rem; margin: 2.4rem 0 .4rem; }
-  h2 { font-size: 1.05rem; margin: 1.8rem 0 .35rem; }
-  p { margin: 0 0 .9rem; }
-  .updated { color: #7c746c; font-size: .85rem; }
-  a { color: #7a5c4a; }
-  section + section { border-top: 1px solid #e6dfd6; margin-top: 3rem; }
-  @media (prefers-color-scheme: dark) {
-    body { color: #ece7e1; background: #1b1917; }
-    .updated { color: #a49a90; }
-    a { color: #d3b19a; }
-    section + section { border-color: #332e2a; }
-  }
-</style>
+})();
+</script>
 </head>
+
 <body>
-<main><section>
-<h1>Babylio</h1>
-<p><a href="privacy.html">Gizlilik Politikası / Privacy Policy</a></p>
-<p><a href="terms.html">Kullanım Koşulları / Terms of Use</a></p>
-</section></main>
-</body></html>
+<div class="hero">
+  <div class="wrap">
+    <div class="topbar">
+    <div class="brand">
+      <img src="img/icon.png" alt="Babylio uygulama simgesi" width="42" height="42">
+      <span>Babylio</span>
+    </div>
+      <a class="lang-switch" href="en.html?m=1">English</a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>Bebeğinizin günü, tek ekranda.</h1>
+        <p class="lede">Uyku, beslenme, bez, büyüme ve aşılar. Tek dokunuşla kaydedin, doktor sorduğunda hazır olsun.</p>
+        <div class="hero-actions">
+          <a class="cta" href="https://apps.apple.com/app/id6805397202">App Store&#8217;dan indirin</a>
+          <span class="cta-note">iPhone için ücretsiz · iOS 15 ve üzeri · Hamilelikten beş yaşa</span>
+        </div>
+      </div>
+      <div class="phone-pair">
+        <div class="phone back clip">
+          <img src="img/07-gelisim-kilometre-taslari.png" alt="Gelişim ekranı: aya göre kilometre taşları" width="880" height="1912" loading="eager">
+        </div>
+        <div class="phone front clip">
+          <img src="img/06-panel.png" alt="Ana ekran: günlük özet, hızlı kayıt düğmeleri ve günün akışı" width="880" height="1912" loading="eager">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap reveal">
+    <h2 class="sec-title">Aklınızda tutmanız gereken bir şey kalmasın</h2>
+    <p class="sec-intro">Yeni ebeveynliğin ilk yılı küçük sorularla geçiyor: son emzirme saat kaçtaydı, dün kaç saat uyudu, bir sonraki aşı ne zaman. Bu bilgiler defterlerde ve akılda kalıyor; doktor sorduğunda ise hatırlanmıyor.</p>
+  </div>
+</section>
+
+<div class="band band-clay">
+  <div class="wrap">
+    <div class="band-grid reveal">
+      <div class="band-text">
+        <span class="kicker">Günlük takip</span>
+        <h3>Tek dokunuşla kayıt</h3>
+        <p>Emzirme, biberon, mama, uyku ve bez. Ana ekrandaki düğmelere basmanız yeterli; gün, zaman çizelgesi olarak geri okunuyor. Gece yarısı tek elle kullanılacak şekilde tasarlandı.</p>
+      </div>
+      <div class="phone">
+        <img src="img/09-beslenme-emzirme.png" alt="Beslenme ekranı: emzirme ve biberon kayıtları" width="880" height="1912" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band band-sage flip">
+  <div class="wrap">
+    <div class="band-grid reveal">
+      <div class="band-text">
+        <span class="kicker">Büyüme</span>
+        <h3>Boy ve kilo, DSÖ eğrilerinde</h3>
+        <p>Ölçümü girin, persentil kendiliğinden hesaplansın. Dünya Sağlık Örgütü büyüme standartlarının resmî tabloları kullanılıyor — yaklaşık değer yok. Diş çıkarma ve sağlık notları da aynı bölümde.</p>
+      </div>
+      <div class="phone">
+        <img src="img/buyume.png" alt="Büyüme ekranı: boy eğrisi ve persentil" width="880" height="1912" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band band-plum">
+  <div class="wrap">
+    <div class="band-grid reveal">
+      <div class="band-text">
+        <span class="kicker">Aşı takvimi</span>
+        <h3>Hiçbir dozu kaçırmayın</h3>
+        <p>Sağlık Bakanlığı çocukluk çağı aşı takvimi, yaşa göre sıralı. Yapılan dozları işaretleyin, yaklaşanlar için hatırlatıcı kurun. Karar hekiminizin, takip uygulamanın.</p>
+      </div>
+      <div class="phone">
+        <img src="img/15-asi-takvimi.png" alt="Aşı takvimi ekranı" width="880" height="1912" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band band-amber flip">
+  <div class="wrap">
+    <div class="band-grid reveal">
+      <div class="band-text">
+        <span class="kicker">Anılar</span>
+        <h3>İlk adım, ilk diş, ilk kelime</h3>
+        <p>Fotoğraflı günlük. Anlar tarihiyle birlikte duruyor ve yıllar sonra geri dönüp bakılabiliyor. Fotoğraflar cihazınızdan çıkmıyor.</p>
+      </div>
+      <div class="phone">
+        <img src="img/13-anilar.png" alt="Anılar ekranı: fotoğraflı günlük" width="880" height="1912" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band band-night">
+  <div class="wrap">
+    <div class="band-grid reveal">
+      <div class="band-text">
+        <span class="kicker">Gece</span>
+        <h3>Uyku sesleri, çevrimdışı</h3>
+        <p>40 beyaz gürültü ve ninni. Tamamı cihazda duruyor — uçak modunda, bağlantısız bir yazlıkta, gecenin üçünde de çalışıyor.</p>
+      </div>
+      <div class="phone">
+        <img src="img/10-uyku-sesleri.png" alt="Uyku sesleri ekranı" width="880" height="1912" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap reveal">
+    <h2 class="sec-title">Kayıt tutmaktan fazlası</h2>
+    <div class="mini">
+      <div class="mini-card"><span class="num">75</span><h3>kilometre taşı</h3><p>Aya göre gelişim adımları ve neyin ne zaman beklendiği.</p></div>
+      <div class="mini-card"><span class="num">56</span><h3>tarif</h3><p>Ek gıdaya geçişten itibaren, alerjen uyarıları ve yaş uygunluğuyla.</p></div>
+      <div class="mini-card"><span class="num">61</span><h3>oyun önerisi</h3><p>Yaşa uygun, evde yapılabilen, malzemesi belli aktiviteler.</p></div>
+      <div class="mini-card"><h3>Gebelik takibi</h3><p>Haftalık gelişim, anne kilosu, tekme sayacı ve kasılma zamanlayıcısı.</p></div>
+      <div class="mini-card"><h3>Hatırlatıcılar</h3><p>Aşı, ilaç ve öğün için; bildirim olarak telefonunuza düşer.</p></div>
+      <div class="mini-card"><h3>Yapay zekâ asistanı</h3><p>Uyku, beslenme ve gelişim soruları için. Sağlık sorularını hekime yönlendirir.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="privacy-band">
+  <section>
+    <div class="wrap reveal">
+      <h2 class="sec-title">Kayıtlarınız sizde kalır</h2>
+      <p>Uyku, beslenme, büyüme kayıtlarınız ve fotoğraflarınız <strong>cihazınızda saklanır</strong> — sunucuya gönderilmez, hesap açmanız gerekmez. Uygulamada reklam ve analiz aracı yoktur. Yapay zekâ asistanına yazdığınız sorular cevaplanabilmesi için Google&#8217;a iletilir; kayıtlarınız iletilmez. Ayrıntılar <a href="privacy.html">gizlilik politikasında</a>.</p>
+    </div>
+  </section>
+</div>
+
+<section>
+  <div class="wrap reveal">
+    <h2 class="sec-title">Sık sorulanlar</h2>
+    <div class="faq-list">
+      <details><summary>Ücretsiz mi?</summary><p>Uygulama ücretsiz indirilir ve tüm ekranlar açıktır. Premium abonelik sınırları kaldırır: birden fazla çocuk profili, sınırsız anı ve hatırlatıcı, tüm ses ve tarif kitaplığı, sınırsız asistan sohbeti.</p></details>
+      <details><summary>İnternet olmadan çalışır mı?</summary><p>Evet. Kayıt tutma, grafikler, sesler ve içeriklerin tamamı çevrimdışı çalışır. Yalnızca yapay zekâ asistanı bağlantı ister.</p></details>
+      <details><summary>Verilerim başka telefona aktarılır mı?</summary><p>Kayıtlar yalnızca cihazda tutulduğu için telefon değiştirdiğinizde aktarılmaz. Premium aboneliğiniz ise aynı Apple hesabıyla geri yüklenir.</p></details>
+      <details><summary>Hangi dillerde kullanılabiliyor?</summary><p>Türkçe, İngilizce, Almanca, Fransızca ve İspanyolca. Arayüz de içerikler de bu beş dilde.</p></details>
+      <details><summary>Tıbbi tavsiye veriyor mu?</summary><p>Hayır. Babylio kayıt tutar ve genel bilgi sunar; değerlendirme ve karar çocuğunuzun hekimine aittir.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <h2>Bugünü kaydetmeye başlayın</h2>
+    <p>Kurulum iki dakika: çocuğun adı ve doğum tarihi yeterli.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6805397202">App Store&#8217;dan indirin</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Babylio</p>
+    <div class="links">
+      <a href="privacy.html">Gizlilik Politikası</a>
+      <a href="terms.html">Kullanım Koşulları</a>
+      <a href="mailto:aydinibrahim1692@gmail.com">İletişim</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Bölümler görünür alana girince belirsin. Gözlemci desteklenmiyorsa
+// hepsi doğrudan görünür kalır — içerik hiçbir koşulda gizlenmez.
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('seen'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ibrahimaydindev.github.io/babyrise-legal/sitemap.xml

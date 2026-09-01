@@ -1,0 +1,330 @@
+/* Babylio — tanıtım sayfası
+   Sayfa bir günü anlatıyor: açık bir sabahla başlıyor, her bölüm uygulamadaki
+   alan renklerinden birini alıyor, uyku bölümünde geceye dönüyor. Renkler
+   uygulamanın kendi paletinden — beslenme kahve, büyüme yeşil, aşı erik,
+   anılar amber, uyku gece mavisi. */
+
+:root {
+  --bg: #F7F5F9;
+  --bg-warm: #FBF6F2;
+  --surface: #FFFFFF;
+  --line: #E5DEE8;
+  --ink: #1D1822;
+  --body: #4E4657;
+  --muted: #7F768A;
+
+  --plum: #7D4E6B;
+  --clay: #8B6244;
+  --sage: #4F7057;
+  --amber: #A5722C;
+  --night: #241F38;
+
+  /* Bant zeminleri: doygunluğu düşük, metin üstünde okunur kalıyor. */
+  --band-clay: #F6EDE4;
+  --band-sage: #E9F0EA;
+  --band-plum: #F4E9F1;
+  --band-amber: #F8EFE0;
+
+  --shadow-sm: 0 1px 2px rgba(29,24,34,.05), 0 6px 18px rgba(29,24,34,.05);
+  --shadow-lg: 0 40px 80px rgba(29,24,34,.20), 0 10px 28px rgba(29,24,34,.10);
+  --phone-frame: #211B27;
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131019;
+    --bg-warm: #17121A;
+    --surface: #1E1926;
+    --line: #332B3C;
+    --ink: #F3EFF6;
+    --body: #CCC4D4;
+    --muted: #968DA3;
+
+    --plum: #CE96BA;
+    --clay: #C9976E;
+    --sage: #8FBA98;
+    --amber: #D7A45E;
+    --night: #0E0B16;
+
+    --band-clay: #241B15;
+    --band-sage: #16211A;
+    --band-plum: #251A22;
+    --band-amber: #251C10;
+
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.35);
+    --shadow-lg: 0 40px 80px rgba(0,0,0,.65), 0 10px 28px rgba(0,0,0,.45);
+    --phone-frame: #08060C;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+
+a.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 30px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1.03rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease;
+}
+a.cta:hover, a.cta:focus-visible { transform: translateY(-2px); }
+.cta-note { display: block; margin-top: 13px; font-size: .92rem; color: var(--muted); }
+
+/* ---------------- hero ---------------- */
+
+.hero {
+  position: relative;
+  padding: 52px 0 0;
+  background: var(--bg-warm);
+  overflow: hidden;
+}
+
+/* Arkadaki renk lekesi: uygulamanın alan renkleri, çok yumuşatılmış.
+   Sayfanın geri kalanındaki bantların habercisi. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -280px; right: -180px;
+  width: 780px; height: 780px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(125,78,107,.22), transparent 62%),
+    radial-gradient(circle at 70% 60%, rgba(139,98,68,.20), transparent 60%),
+    radial-gradient(circle at 45% 80%, rgba(79,112,87,.16), transparent 58%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* Üst çubuk: marka solda, dil seçici sağda. Dil bağlantısı önce alt
+   bilgideydi; bir ziyaretçinin sayfayı kendi dilinde okuyabildiğini fark
+   etmesi için sayfanın sonuna inmesi gerekiyordu. */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 44px;
+  position: relative;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.lang-switch {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: border-color .18s ease;
+}
+.lang-switch:hover, .lang-switch:focus-visible { border-color: var(--plum); }
+.brand img { width: 42px; height: 42px; border-radius: 11px; box-shadow: var(--shadow-sm); }
+.brand span { font-family: Fraunces, Georgia, serif; font-size: 1.25rem; color: var(--ink); font-weight: 600; }
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.1rem); letter-spacing: -.03em; }
+.hero .lede { font-size: 1.2rem; color: var(--body); margin-top: 20px; max-width: 34ch; }
+.hero-actions { margin: 34px 0 70px; }
+
+/* İki telefon: öndeki panel, arkadaki hafif döndürülmüş ikinci ekran.
+   Tek telefon durgun duruyordu; ikisi uygulamanın birden çok yüzü olduğunu
+   bir bakışta anlatıyor. */
+.phone-pair { position: relative; height: 470px; }
+.phone-pair .phone { position: absolute; }
+.phone-pair .back {
+  width: 205px;
+  left: 0; top: 26px;
+  transform: rotate(-7deg);
+  opacity: .96;
+}
+.phone-pair .front {
+  width: 245px;
+  right: 0; top: 0;
+  transform: rotate(3deg);
+}
+
+.phone {
+  background: var(--phone-frame);
+  border-radius: 34px;
+  padding: 7px;
+  box-shadow: var(--shadow-lg);
+}
+.phone img { border-radius: 27px; }
+.phone.clip { max-height: 470px; overflow: hidden; }
+
+/* ---------------- ortak bölüm ---------------- */
+
+section { padding: 84px 0; }
+.sec-title { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; margin-bottom: 16px; }
+.sec-intro { color: var(--muted); max-width: 58ch; font-size: 1.08rem; }
+
+.kicker {
+  display: inline-block;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ---------------- renkli bantlar ---------------- */
+
+.band { padding: 78px 0; }
+.band-grid {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 60px;
+  align-items: center;
+}
+.band.flip .band-grid { grid-template-columns: 250px 1fr; }
+.band.flip .band-text { order: 2; }
+
+.band h3 { font-size: clamp(1.5rem, 3vw, 2.05rem); margin-bottom: 14px; letter-spacing: -.015em; }
+.band p { max-width: 46ch; }
+
+.band-clay { background: var(--band-clay); }
+.band-clay .kicker { color: var(--clay); }
+.band-sage { background: var(--band-sage); }
+.band-sage .kicker { color: var(--sage); }
+.band-plum { background: var(--band-plum); }
+.band-plum .kicker { color: var(--plum); }
+.band-amber { background: var(--band-amber); }
+.band-amber .kicker { color: var(--amber); }
+
+/* Gece bandı: sayfa burada kararıyor, konu uyku. Kendi zemini olduğu için
+   renkleri iki temada da sabit. */
+.band-night { background: var(--night); color: #C9C2D8; }
+.band-night h3 { color: #F4F1FA; }
+.band-night .kicker { color: #A99BD0; }
+.band-night .phone { box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+
+/* ---------------- mini kartlar ---------------- */
+
+/* Üç sütun: altı kart 4+2 diziliyordu ve son satır yarım kalıyordu. */
+.mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 38px; }
+.mini-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.mini-card h3 { font-size: 1.08rem; margin-bottom: 7px; }
+.mini-card p { font-size: .95rem; }
+.mini-card .num {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.9rem;
+  color: var(--plum);
+  line-height: 1;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------------- gizlilik ---------------- */
+
+.privacy-band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.privacy-band p { max-width: 62ch; font-size: 1.06rem; }
+.privacy-band a { color: var(--plum); }
+
+/* ---------------- SSS ---------------- */
+
+.faq-list { margin-top: 30px; }
+details { border-top: 1px solid var(--line); padding: 20px 0; }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary {
+  cursor: pointer;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--plum); font-family: Figtree, sans-serif; font-size: 1.35rem; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { margin-top: 13px; max-width: 62ch; }
+
+/* ---------------- kapanış ---------------- */
+
+.closing { text-align: center; padding: 96px 0; background: var(--bg-warm); }
+.closing h2 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); margin-bottom: 18px; letter-spacing: -.02em; }
+.closing p { color: var(--muted); margin-bottom: 30px; }
+
+footer { padding: 32px 0 52px; font-size: .93rem; color: var(--muted); }
+footer a { color: var(--plum); }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+
+/* ---------------- hareket ---------------- */
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.seen { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, .reveal { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------------- dar ekran ---------------- */
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+  .hero .lede { max-width: none; }
+  .hero-actions { margin-bottom: 40px; }
+  /* DAR EKRANDA TEK TELEFON: iki telefon 375 piksele sığmıyor, arkadaki
+     sol kenardan kesiliyordu. Öndeki ekran ortalanıp tek başına duruyor. */
+  .phone-pair { height: auto; display: flex; justify-content: center; }
+  .phone-pair .back { display: none; }
+  .phone-pair .front {
+    position: static;
+    width: 240px;
+    transform: rotate(2deg);
+  }
+
+  .band-grid, .band.flip .band-grid { grid-template-columns: 1fr; gap: 30px; }
+  .band.flip .band-text { order: 0; }
+  .band .phone { max-width: 232px; }
+  .band, section { padding: 56px 0; }
+  .closing { padding: 68px 0; }
+}
